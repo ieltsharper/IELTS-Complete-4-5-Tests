@@ -198,6 +198,10 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
   .jump{display:inline-block;font-weight:700;margin-bottom:8px}
   .qs{scroll-margin-top:8px}
 }
+.fix.miss{color:var(--no)}
+.redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
+.redobar[hidden]{display:none}
+body.redoing{padding-bottom:160px}
 </style>
 <style>.pick{display:grid;gap:14px;margin:0 0 24px}.pick a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;text-decoration:none;color:var(--ink)}.pick a:hover{border-color:var(--brand)}.pick h2{color:var(--heading);font-size:1.25rem;margin:0 0 4px}.pick p{margin:0;color:var(--muted)}.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-bottom:8px;background:var(--brand-soft);color:var(--brand)}</style>
 </head>

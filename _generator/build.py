@@ -13,6 +13,41 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TPL = (HERE / 'template.html').read_text(encoding='utf-8')
+
+
+def patch(old, new):
+    global TPL
+    if TPL.count(old) != 1:
+        sys.exit('template changed: %r found %d times' % (old[:60], TPL.count(old)))
+    TPL = TPL.replace(old, new)
+
+
+# submitting marks the answers but does not show the correct ones: the student may try again first
+patch('</style>', """.fix.miss{color:var(--no)}
+.redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
+.redobar[hidden]{display:none}
+body.redoing{padding-bottom:160px}
+</style>""")
+patch('  var right = 0, list = items(blk), res = [], used = {};\n',
+      '  var right = 0, list = items(blk), res = [], used = {};\n'
+      '  var hide = MODE === "test" && !(state.fin && state.fin.shown);\n')
+patch('        if (!ok && norm(b.getAttribute("data-v")) === norm(show(el))) b.classList.add("answer");\n'
+      '      });\n',
+      '        if (!ok && !hide && norm(b.getAttribute("data-v")) === norm(show(el))) b.classList.add("answer");\n'
+      '      });\n'
+      '      if (fix) { fix.textContent = ok || !hide ? "" : v ? "✗" : "✗ not answered"; fix.classList.toggle("miss", !ok && hide); }\n')
+patch('    if (fix) fix.textContent = okv ? "" : "→ " + show(el);\n',
+      '    if (fix) { fix.textContent = okv ? "" : hide ? (el.value ? "✗" : "✗ not answered") : "→ " + show(el); fix.classList.toggle("miss", !okv && hide); }\n')
+patch('    var sent = $("#res-sent"), retry = $("#res-retry");\n',
+      '    var sent = $("#res-sent"), retry = $("#res-retry");\n    drawChoices();\n')
+patch('  if (IS_TEST) {\n  $("#finish-btn")',
+      (HERE / 'redo.js').read_text(encoding='utf-8') + '  if (IS_TEST) {\n  redoSetup();\n  $("#finish-btn")')
+patch('When you finish, your answers are marked and sent to your teacher, and you cannot change them. Finish now?',
+      'When you finish, your answers are marked and your score is sent to your teacher. Finish now?')
+patch('    var m = mark();\n', '    var m = mark();\n    findMissed();\n')
+patch('wrong: m.wrong, written: m.written, sent: false,', 'wrong: m.wrong, written: m.written, first: copy(state.v), sent: false,')
+patch('    mark();\n    drawResult();\n    if (!state.fin.sent',
+      '    markSubmitted();\n    if (state.fin.redo) startRedo(false);\n    drawResult();\n    if (!state.fin.sent')
 PASSAGES = json.loads((HERE / 'passages.json').read_text(encoding='utf-8'))
 
 
@@ -537,13 +572,15 @@ HERO_EXTRA = (
     '  <p class="sent" id="res-sent"></p>\n'
     '  <div class="actions" style="border:0;padding-top:0;margin-top:4px">'
     '<button type="button" class="btn primary" id="res-retry" hidden>Send again</button>'
+    '<button type="button" class="btn primary" id="res-redo" hidden></button>'
+    '<button type="button" class="btn" id="res-show" hidden>Show the correct answers</button>'
     '<button type="button" class="btn" id="res-again">Do the test again</button></div>\n'
-    '  <p class="src">Scroll down to see what was right and wrong.</p>\n'
+    '  <p class="src" id="res-note"></p>\n'
     '</div>')
 AFTER = (
     '<div class="finish" id="finish">\n'
     '  <p><b>Before you submit:</b> check that you have answered every question. When you press the button, your answers are marked, '
-    'you see the correct answers, and your result is sent to your teacher. You cannot change your answers after that.</p>\n'
+    'your wrong answers are shown and your score is sent to your teacher. You can then try the wrong ones again before you look at the correct answers.</p>\n'
     '  <button type="button" class="btn primary" id="finish-btn">Finish and send my results</button>\n'
     '</div>')
 

@@ -198,6 +198,10 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
   .jump{display:inline-block;font-weight:700;margin-bottom:8px}
   .qs{scroll-margin-top:8px}
 }
+.fix.miss{color:var(--no)}
+.redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
+.redobar[hidden]{display:none}
+body.redoing{padding-bottom:160px}
 </style>
 </head>
 <body class="reading">
@@ -217,8 +221,8 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
   <p class="big" id="res-score"></p>
   <ul id="res-secs"></ul>
   <p class="sent" id="res-sent"></p>
-  <div class="actions" style="border:0;padding-top:0;margin-top:4px"><button type="button" class="btn primary" id="res-retry" hidden>Send again</button><button type="button" class="btn" id="res-again">Do the test again</button></div>
-  <p class="src">Scroll down to see what was right and wrong.</p>
+  <div class="actions" style="border:0;padding-top:0;margin-top:4px"><button type="button" class="btn primary" id="res-retry" hidden>Send again</button><button type="button" class="btn primary" id="res-redo" hidden></button><button type="button" class="btn" id="res-show" hidden>Show the correct answers</button><button type="button" class="btn" id="res-again">Do the test again</button></div>
+  <p class="src" id="res-note"></p>
 </div>
   <div class="tabs" role="tablist" aria-label="Sections">
 <div class="tabgroup"><span class="glabel">Reading test · 40 questions · 60 minutes</span><button type="button" class="tab" role="tab" data-sec="p1" aria-selected="false">Passage 1</button><button type="button" class="tab" role="tab" data-sec="p2" aria-selected="false">Passage 2</button><button type="button" class="tab" role="tab" data-sec="p3" aria-selected="false">Passage 3</button></div>
@@ -241,7 +245,7 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
 <div class="split"><article class="passage" aria-label="Reading Passage 3"><a class="ih-link jump" href="#q3" data-jump="q3">Go to the questions &rarr;</a><h3>Reading in a whole new way</h3><p class="standfirst">As technology improves, how does the act of reading change?</p><figure class="pic"><img src="images/printing.jpg" width="671" height="563" alt="An old picture of people looking at a page next to a printing press"></figure><p>Reading and writing, like all technologies, are constantly changing. In ancient times, authors often dictated their books. Dictation sounded like an uninterrupted series of words, so scribes wrote these down in one long continuous string, justastheyoccurinspeech. For this reason, text was written without spaces between words until the 11th century. This continuous script made books hard to read, so only a few people were accomplished at reading them aloud to others. Being able to read silently to yourself was considered an amazing talent; writing was an even rarer skill. In fact, in 15th-century Europe, only one in 20 adult males could write.</p><p>After Gutenberg’s invention of the printing press in about 1440, mass-produced books changed the way people read and wrote. The technology of printing increased the number of words available, and more types of media, such as newspapers and magazines, broadened what was written about. Authors no longer had to produce scholarly works, as was common until then, but could write, for example, inexpensive, heart-rending love stories or publish autobiographies, even if they were unknown.</p><p>In time, the power of the written word gave birth to the idea of authority and expertise. Laws were compiled into official documents, contracts were written down and nothing was valid unless it was in this form. Painting, music, architecture, dance were all important, but the heartbeat of many cultures was the turning pages of a book. By the early 19th century, public libraries had been built in many cities.</p><p>Today, words are migrating from paper to computers, phones, laptops and game consoles. Some 4.5 billion digital screens illuminate our lives. Letters are no longer fixed in black ink on paper, but flitter on a glass surface in a rainbow of colors as fast as our eyes can blink. Screens fill our pockets, briefcases, cars, living-room walls and the sides of buildings. They sit in front of us when we work – regardless of what we do. And of course, these newly ubiquitous screens have changed how we read and write.</p><p>The first screens that overtook culture, several decades ago – the big, fat, warm tubes of television – reduced the time we spent reading to such an extent that it seemed as if reading and writing were over. Educators and parents worried deeply that the TV generation would be unable to write. But the interconnected, cool, thin displays of computer screens launched an epidemic of writing that continues to swell. As a consequence, the amount of time people spend reading has almost tripled since 1980. By 2008, the World Wide Web contained more than a trillion pages, and that total grows rapidly every day.</p><p>But it is not book reading or newspaper reading, it is screen reading. Screens are always on, and, unlike books, we never stop staring at them. This new platform is very visual, and it is gradually merging words with moving images. You might think of this new medium as books we watch, or television we read. We also use screens to present data, and this encourages numeracy: visualising data and reading charts, looking at pictures and symbols are all part of this new literacy.</p><p>Screens engage our bodies, too. The most we may do while reading a book is to flip the pages or turn over a corner, but when we use a screen, we interact with what we see. In the futuristic movie Minority Report, the main character stands in front of a screen and hunts through huge amounts of information as if conducting an orchestra. Just as it seemed strange five centuries ago to see someone read silently, in the future it will seem strange to read without moving your body.</p><p>In addition, screens encourage more utilitarian (practical) thinking. A new idea or unfamiliar fact will cause a reflex to do something: to research a word, to question your screen ‘friends’ for their opinions or to find alternative views. Book reading strengthened our analytical skills, encouraging us to think carefully about how we feel. Screen reading, on the other hand, encourages quick responses, associating this idea with another, equipping us to deal with the thousands of new thoughts expressed every day. For example, we review a movie for our friends while we watch it; we read the owner’s manual of a device we see in a shop before we purchase it, rather than after we get home and discover that it can’t do what we need it to do.</p><p>Screens provoke action instead of persuasion. Propaganda is less effective, and false information is hard to deliver in a world of screens because while misinformation travels fast, corrections do, too. On a screen, it is often easier to correct a falsehood than to tell one in the first place. Wikipedia works so well because it removes an error in a single click. In books, we find a revealed truth; on the screen, we assemble our own truth from pieces. What is more, a screen can reveal the inner nature of things. Waving the camera eye of a smartphone over the bar code of a manufactured product reveals its price, origins and even relevant comments by other owners. It is as if the screen displays the object’s intangible essence. A popular children’s toy (Webkinz) instills stuffed animals with a virtual character that is ‘hidden’ inside; a screen enables children to play with this inner character online in a virtual world.</p><p>In the near future, screens will be the first place we’ll look for answers, for friends, for news, for meaning, for our sense of who we are and who we can be.</p></article><div class="qs" id="q3"><div class="blk" data-blk="r-b6" data-checkable="1"><h3>Questions 27–31</h3><p class="instr">Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.</p><div class="qlist"><div class="qi"><p class="stem"><b class="qn">27</b> What does the writer say about dictation?</p><div class="opts col" role="radiogroup" data-id="r-27" data-ans='[&quot;B&quot;]' aria-label="Question 27"><button type="button" class="opt" data-v="A"><b>A</b>It helped people learn to read.</button><button type="button" class="opt" data-v="B"><b>B</b>It affected the way people wrote.</button><button type="button" class="opt" data-v="C"><b>C</b>It was not used until the 11th century.</button><button type="button" class="opt" data-v="D"><b>D</b>It was used mainly for correspondence.</button></div><span class="fix" data-for="r-27"></span></div><div class="qi"><p class="stem"><b class="qn">28</b> According to the writer, what changed after the invention of the printing press?</p><div class="opts col" role="radiogroup" data-id="r-28" data-ans='[&quot;D&quot;]' aria-label="Question 28"><button type="button" class="opt" data-v="A"><b>A</b>Romance became more popular than serious fiction.</button><button type="button" class="opt" data-v="B"><b>B</b>Newspapers became more popular than books.</button><button type="button" class="opt" data-v="C"><b>C</b>Readers asked for more autobiographies.</button><button type="button" class="opt" data-v="D"><b>D</b>Authors had a wider choice of topics.</button></div><span class="fix" data-for="r-28"></span></div><div class="qi"><p class="stem"><b class="qn">29</b> In the third paragraph, the writer focuses on the</p><div class="opts col" role="radiogroup" data-id="r-29" data-ans='[&quot;C&quot;]' aria-label="Question 29"><button type="button" class="opt" data-v="A"><b>A</b>legal concerns of authors.</button><button type="button" class="opt" data-v="B"><b>B</b>rapid changes in public libraries.</button><button type="button" class="opt" data-v="C"><b>C</b>growing status of the written word.</button><button type="button" class="opt" data-v="D"><b>D</b>recognition of the book as an art form.</button></div><span class="fix" data-for="r-29"></span></div><div class="qi"><p class="stem"><b class="qn">30</b> What does the writer say about screens in the fourth paragraph?</p><div class="opts col" role="radiogroup" data-id="r-30" data-ans='[&quot;D&quot;]' aria-label="Question 30"><button type="button" class="opt" data-v="A"><b>A</b>They are hard to read.</button><button type="button" class="opt" data-v="B"><b>B</b>They are bad for our health.</button><button type="button" class="opt" data-v="C"><b>C</b>They can improve our work.</button><button type="button" class="opt" data-v="D"><b>D</b>They can be found everywhere.</button></div><span class="fix" data-for="r-30"></span></div><div class="qi"><p class="stem"><b class="qn">31</b> According to the writer, computers differ from television because they</p><div class="opts col" role="radiogroup" data-id="r-31" data-ans='[&quot;A&quot;]' aria-label="Question 31"><button type="button" class="opt" data-v="A"><b>A</b>encourage more reading.</button><button type="button" class="opt" data-v="B"><b>B</b>attract more criticism.</button><button type="button" class="opt" data-v="C"><b>C</b>take up more of our leisure time.</button><button type="button" class="opt" data-v="D"><b>D</b>include more educational content.</button></div><span class="fix" data-for="r-31"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="r-b7" data-checkable="1"><h3>Questions 32–36</h3><p class="instr">Do the following statements agree with the views of the writer in Reading Passage 3?</p><p class="instr">Write</p><ul class="legend"><li><b>YES</b> if the statement agrees with the views of the writer</li><li><b>NO</b> if the statement contradicts the views of the writer</li><li><b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this</li></ul><div class="qlist"><div class="qi"><p class="stem"><b class="qn">32</b> Screen reading has reduced the number of books and newspapers people read.</p><div class="opts" role="radiogroup" data-id="r-32" data-ans='[&quot;NOT GIVEN&quot;]' aria-label="Question 32"><button type="button" class="opt" data-v="YES">YES</button><button type="button" class="opt" data-v="NO">NO</button><button type="button" class="opt" data-v="NOT GIVEN">NOT GIVEN</button></div><span class="fix" data-for="r-32"></span></div><div class="qi"><p class="stem"><b class="qn">33</b> Screen literacy requires a wider range of visual skills than book-based literacy.</p><div class="opts" role="radiogroup" data-id="r-33" data-ans='[&quot;YES&quot;]' aria-label="Question 33"><button type="button" class="opt" data-v="YES">YES</button><button type="button" class="opt" data-v="NO">NO</button><button type="button" class="opt" data-v="NOT GIVEN">NOT GIVEN</button></div><span class="fix" data-for="r-33"></span></div><div class="qi"><p class="stem"><b class="qn">34</b> Screen reading is more active than book reading.</p><div class="opts" role="radiogroup" data-id="r-34" data-ans='[&quot;YES&quot;]' aria-label="Question 34"><button type="button" class="opt" data-v="YES">YES</button><button type="button" class="opt" data-v="NO">NO</button><button type="button" class="opt" data-v="NOT GIVEN">NOT GIVEN</button></div><span class="fix" data-for="r-34"></span></div><div class="qi"><p class="stem"><b class="qn">35</b> Screens and books produce similar thought patterns in their readers.</p><div class="opts" role="radiogroup" data-id="r-35" data-ans='[&quot;NO&quot;]' aria-label="Question 35"><button type="button" class="opt" data-v="YES">YES</button><button type="button" class="opt" data-v="NO">NO</button><button type="button" class="opt" data-v="NOT GIVEN">NOT GIVEN</button></div><span class="fix" data-for="r-35"></span></div><div class="qi"><p class="stem"><b class="qn">36</b> People are easily persuaded to believe lies on the screen.</p><div class="opts" role="radiogroup" data-id="r-36" data-ans='[&quot;NO&quot;]' aria-label="Question 36"><button type="button" class="opt" data-v="YES">YES</button><button type="button" class="opt" data-v="NO">NO</button><button type="button" class="opt" data-v="NOT GIVEN">NOT GIVEN</button></div><span class="fix" data-for="r-36"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="r-b8" data-checkable="1"><h3>Questions 37–40</h3><p class="instr">Complete each sentence with the correct ending, <b>A–F</b>, below.</p><ul class="legend"><li><b>A</b> the accuracy of its information.</li><li><b>B</b> people’s ability to concentrate.</li><li><b>C</b> the global use of the Internet.</li><li><b>D</b> how people behave physically when they read screens.</li><li><b>E</b> the screen’s ability to make an object seem real.</li><li><b>F</b> how rapidly opinions can be communicated.</li></ul><div class="qlist"><div class="qi"><p class="stem"><b class="qn">37</b> The film Minority Report illustrates</p><div class="ans"><span class="q"><select class="gap" data-id="r-37" data-ans='[&quot;D&quot;]' aria-label="Answer 37"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select><span class="fix" data-for="r-37"></span></span></div></div><div class="qi"><p class="stem"><b class="qn">38</b> Our behaviour when we watch a film shows</p><div class="ans"><span class="q"><select class="gap" data-id="r-38" data-ans='[&quot;F&quot;]' aria-label="Answer 38"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select><span class="fix" data-for="r-38"></span></span></div></div><div class="qi"><p class="stem"><b class="qn">39</b> Wikipedia’s success relies on</p><div class="ans"><span class="q"><select class="gap" data-id="r-39" data-ans='[&quot;A&quot;]' aria-label="Answer 39"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select><span class="fix" data-for="r-39"></span></span></div></div><div class="qi"><p class="stem"><b class="qn">40</b> Webkinz is an example of</p><div class="ans"><span class="q"><select class="gap" data-id="r-40" data-ans='[&quot;E&quot;]' aria-label="Answer 40"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select><span class="fix" data-for="r-40"></span></span></div></div></div><div class="actions"><span class="blk-score"></span></div></div></div></div>
 </section>
 <div class="finish" id="finish">
-  <p><b>Before you submit:</b> check that you have answered every question. When you press the button, your answers are marked, you see the correct answers, and your result is sent to your teacher. You cannot change your answers after that.</p>
+  <p><b>Before you submit:</b> check that you have answered every question. When you press the button, your answers are marked, your wrong answers are shown and your score is sent to your teacher. You can then try the wrong ones again before you look at the correct answers.</p>
   <button type="button" class="btn primary" id="finish-btn">Finish and send my results</button>
 </div>
 </main>
@@ -312,6 +316,7 @@ function clearMark(el){
 function items(blk){ return $$(".gap[data-ans], .opts[data-ans]", blk); }
 function checkBlock(blk){
   var right = 0, list = items(blk), res = [], used = {};
+  var hide = MODE === "test" && !(state.fin && state.fin.shown);
   list.forEach(function(el){
     var id = el.getAttribute("data-id");
     var fix = el.parentNode.querySelector('.fix[data-for="' + id + '"]');
@@ -321,8 +326,9 @@ function checkBlock(blk){
       $$(".opt", el).forEach(function(b){
         b.classList.remove("right", "wrong", "answer");
         if (b.getAttribute("data-v") === v) b.classList.add(ok ? "right" : "wrong");
-        if (!ok && norm(b.getAttribute("data-v")) === norm(show(el))) b.classList.add("answer");
+        if (!ok && !hide && norm(b.getAttribute("data-v")) === norm(show(el))) b.classList.add("answer");
       });
+      if (fix) { fix.textContent = ok || !hide ? "" : v ? "✗" : "✗ not answered"; fix.classList.toggle("miss", !ok && hide); }
       if (ok) right++;
       res.push({id: id, ok: ok, given: v, right: show(el)});
       return;
@@ -331,7 +337,7 @@ function checkBlock(blk){
     if (pair && okv) { var seen = pair + " " + norm(el.value); if (used[seen]) okv = false; used[seen] = true; }
     clearMark(el); el.classList.add(okv ? "right" : "wrong");
     if (okv) right++;
-    if (fix) fix.textContent = okv ? "" : "→ " + show(el);
+    if (fix) { fix.textContent = okv ? "" : hide ? (el.value ? "✗" : "✗ not answered") : "→ " + show(el); fix.classList.toggle("miss", !okv && hide); }
     if (el.tagName === "INPUT") el.readOnly = true;
     if (el.tagName === "SELECT") el.disabled = true;
     res.push({id: id, ok: okv, given: el.value, right: show(el)});
@@ -519,6 +525,7 @@ if (MODE === "test" || MODE === "homework") (function(){
     $("#res-score").textContent = f.correct + " / " + f.total;
     $("#res-secs").innerHTML = f.sections.map(function(s){ return "<li>" + esc(s.title) + ": <strong>" + s.correct + " / " + s.total + "</strong></li>"; }).join("");
     var sent = $("#res-sent"), retry = $("#res-retry");
+    drawChoices();
     if (f.sent) { sent.className = "sent ok"; sent.textContent = "✓ Your result has been sent to your teacher" + (f.who ? " under the name " + f.who : "") + "."; retry.hidden = true; }
     else if (f.sending) { sent.className = "sent"; sent.textContent = "Sending your result to your teacher…"; retry.hidden = true; }
     else { sent.className = "sent bad"; sent.textContent = f.err ? "Your result has NOT reached your teacher yet: " + f.err : "Your result has NOT reached your teacher yet."; retry.hidden = false; }
@@ -587,7 +594,151 @@ if (MODE === "test" || MODE === "homework") (function(){
       .catch(function(){ done("Not saved yet: no connection. Check an exercise again to retry."); });
   }
 
+  /* ---- after submitting: the wrong answers can be tried again before the correct ones are shown.
+     state.fin.first = the answers as submitted (the score the teacher gets), .tries = the second
+     attempts, .solved = put right since, .shown = the student has asked for the correct answers ---- */
+  var missed = [], redoBar = null;
+  function copy(o){ return JSON.parse(JSON.stringify(o || {})); }
+  function idOf(el){ return el.getAttribute("data-id"); }
+  function isOpts(el){ return el.classList.contains("opts"); }
+  function answerEls(){ return $$(".blk[data-checkable] .gap[data-ans], .blk[data-checkable] .opts[data-ans]"); }
+  function current(el){ return isOpts(el) ? state.v[idOf(el)] || "" : el.value; }
+  function put(el, v){
+    state.v[idOf(el)] = v || "";
+    if (isOpts(el)) $$(".opt", el).forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+    else el.value = v || "";
+  }
+  function setFix(el, text, bad){
+    var f = el.parentNode.querySelector('.fix[data-for="' + idOf(el) + '"]');
+    if (f) { f.textContent = text; f.classList.toggle("miss", bad); }
+  }
+  function findMissed(){
+    missed = answerEls().filter(function(el){ return isOpts(el) ? !$(".opt.right", el) : !el.classList.contains("right"); });
+  }
+  function markSubmitted(){
+    if (state.fin.first) state.v = copy(state.fin.first);
+    answerEls().forEach(function(el){ if (!el.hasAttribute("data-locked")) put(el, state.v[idOf(el)]); });
+    mark();
+    findMissed();
+  }
+  function stillOpen(){ return missed.filter(function(el){ return !state.fin.solved[idOf(el)]; }); }
+  function unlock(el){
+    el.classList.remove("right", "wrong");
+    if (isOpts(el)) {
+      el.removeAttribute("data-frozen");
+      $$(".opt", el).forEach(function(b){ b.classList.remove("right", "wrong", "answer"); });
+    } else { el.readOnly = false; el.disabled = false; }
+    setFix(el, "", false);
+  }
+  function lockRight(el){
+    if (isOpts(el)) {
+      el.setAttribute("data-frozen", "1");
+      $$(".opt", el).forEach(function(b){
+        b.classList.remove("wrong");
+        if (b.getAttribute("data-v") === state.v[idOf(el)]) b.classList.add("right");
+      });
+    } else {
+      el.classList.remove("wrong"); el.classList.add("right");
+      if (el.tagName === "INPUT") el.readOnly = true; else el.disabled = true;
+    }
+    setFix(el, "✓", false);
+  }
+  function goTo(el){
+    openSec(el.closest(".sec").id);
+    el.scrollIntoView({block: "center"});
+  }
+  function startRedo(fresh){
+    state.fin.redo = true;
+    state.fin.tries = state.fin.tries || {};
+    state.fin.solved = state.fin.solved || {};
+    missed.forEach(function(el){
+      put(el, state.fin.tries[idOf(el)]);
+      if (state.fin.solved[idOf(el)]) lockRight(el); else unlock(el);
+    });
+    save(); drawRedo();
+    var first = stillOpen()[0];
+    if (fresh && first) goTo(first);
+  }
+  function redoCheck(){
+    var used = {};
+    /* "choose TWO": a letter already counted cannot be counted again */
+    answerEls().forEach(function(el){
+      var pair = el.getAttribute("data-pair");
+      if (pair && (missed.indexOf(el) < 0 || state.fin.solved[idOf(el)])) used[pair + " " + norm(current(el))] = true;
+    });
+    stillOpen().forEach(function(el){
+      var v = current(el), ok = isRight(el, v), pair = el.getAttribute("data-pair");
+      if (ok && pair) { var seen = pair + " " + norm(v); if (used[seen]) ok = false; used[seen] = true; }
+      if (ok) { state.fin.solved[idOf(el)] = 1; lockRight(el); return; }
+      if (isOpts(el)) $$(".opt", el).forEach(function(b){ b.classList.toggle("wrong", b.getAttribute("data-v") === v); });
+      else el.classList.add("wrong");
+      setFix(el, v ? "✗ try again" : "✗ not answered", true);
+    });
+    save(); drawRedo();
+  }
+  function showKeys(){
+    if (!confirm("Show the correct answers? After that you cannot try your wrong answers again.")) return;
+    state.fin.shown = true;
+    delete state.fin.redo; delete state.fin.tries; delete state.fin.solved;
+    markSubmitted();
+    save(); drawResult(); drawRedo();
+  }
+  function drawRedo(){
+    var on = !!(state.fin && state.fin.redo && !state.fin.shown);
+    document.body.classList.toggle("redoing", on);
+    redoBar.hidden = !on;
+    if (!on) return;
+    var left = stillOpen(), where = {};
+    left.forEach(function(el){
+      var t = $('.tab[data-sec="' + el.closest(".sec").id + '"]').textContent;
+      where[t] = (where[t] || 0) + 1;
+    });
+    $("#redo-status").textContent = left.length
+      ? (missed.length - left.length) + " of " + missed.length + " put right. Still to do: " +
+        Object.keys(where).map(function(k){ return k + " (" + where[k] + ")"; }).join(", ")
+      : "Well done! You have now put all " + missed.length + " right ✓";
+    $("#redo-check").hidden = !left.length;
+    $("#redo-show").hidden = !left.length;
+  }
+  /* the buttons under the score */
+  function drawChoices(){
+    var hidden = !state.fin.shown, can = hidden && missed.length > 0;
+    var again = $("#res-redo");
+    again.hidden = !can || !!state.fin.redo;
+    again.textContent = "Try the wrong answers again (" + missed.length + ")";
+    $("#res-show").hidden = !can;
+    $("#res-note").textContent = can
+      ? "Your wrong answers are marked ✗. Try them again before you look at the correct answers: your score above does not change."
+      : "Scroll down to see what was right and wrong.";
+  }
+  function redoSetup(){
+    redoBar = document.createElement("div");
+    redoBar.className = "redobar"; redoBar.hidden = true;
+    redoBar.innerHTML = '<span id="redo-status" role="status"></span>' +
+      '<button type="button" class="btn primary" id="redo-check">Check</button>' +
+      '<button type="button" class="btn" id="redo-show">Show the correct answers</button>';
+    document.body.appendChild(redoBar);
+    $("#redo-check").addEventListener("click", redoCheck);
+    $("#redo-show").addEventListener("click", showKeys);
+    $("#res-show").addEventListener("click", showKeys);
+    $("#res-redo").addEventListener("click", function(){ startRedo(true); drawResult(); });
+    function isOpen(el){ return el && state.fin && state.fin.redo && missed.indexOf(el) >= 0 && !state.fin.solved[idOf(el)]; }
+    function noteTry(e){
+      var el = e.target.closest ? e.target.closest(".gap[data-ans], .opts[data-ans]") : null;
+      if (!isOpen(el) || (e.type === "click" && !e.target.closest(".opt"))) return;
+      state.fin.tries[idOf(el)] = current(el);
+      if (isOpts(el)) $$(".opt", el).forEach(function(b){ b.classList.remove("wrong"); });
+      setFix(el, "", false);
+      save();
+    }
+    ["input", "change", "click"].forEach(function(type){ $("main").addEventListener(type, noteTry); });
+    $("main").addEventListener("keydown", function(e){
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && isOpen(e.target)) redoCheck();
+    });
+  }
+
   if (IS_TEST) {
+  redoSetup();
   $("#finish-btn").addEventListener("click", function(){
     var left = {}, empty = 0;
     items(document).forEach(function(el){
@@ -598,10 +749,11 @@ if (MODE === "test" || MODE === "homework") (function(){
     });
     var parts = Object.keys(left).map(function(k){ return k + " (" + left[k] + " empty)"; });
     var msg = (empty ? "You have not finished: " + parts.join(", ") + ". Please answer every question before you submit.\n\nSubmit anyway?"
-                     : "When you finish, your answers are marked and sent to your teacher, and you cannot change them. Finish now?");
+                     : "When you finish, your answers are marked and your score is sent to your teacher. Finish now?");
     if (!confirm(msg)) return;
     var m = mark();
-    state.fin = {correct: m.correct, total: m.total, sections: m.sections, wrong: m.wrong, written: m.written, sent: false, sending: false, err: ""};
+    findMissed();
+    state.fin = {correct: m.correct, total: m.total, sections: m.sections, wrong: m.wrong, written: m.written, first: copy(state.v), sent: false, sending: false, err: ""};
     save(); drawResult(); send(); window.scrollTo({top: 0});
   });
   $("#res-retry").addEventListener("click", send);
@@ -611,7 +763,8 @@ if (MODE === "test" || MODE === "homework") (function(){
   });
 
   if (state.fin) {
-    mark();
+    markSubmitted();
+    if (state.fin.redo) startRedo(false);
     drawResult();
     if (!state.fin.sent && !state.fin.sending) send();
     else if (state.fin.sending) { state.fin.sending = false; save(); drawResult(); }
