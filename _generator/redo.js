@@ -49,7 +49,7 @@
   }
   function goTo(el){
     openSec(el.closest(".sec").id);
-    el.scrollIntoView({block: "center"});
+    (el.offsetParent ? el : el.closest(".blk")).scrollIntoView({block: el.offsetParent ? "center" : "start"});
   }
   function startRedo(fresh){
     state.fin.redo = true;
@@ -111,9 +111,6 @@
     again.hidden = !can || !!state.fin.redo;
     again.textContent = "Try the wrong answers again (" + missed.length + ")";
     $("#res-show").hidden = !can;
-    $("#res-note").textContent = can
-      ? "Your wrong answers are marked ✗. Try them again before you look at the correct answers: your score above does not change."
-      : "Scroll down to see what was right and wrong.";
   }
   function redoSetup(){
     redoBar = document.createElement("div");
@@ -121,7 +118,8 @@
     redoBar.innerHTML = '<span id="redo-status" role="status"></span>' +
       '<button type="button" class="btn primary" id="redo-check">Check</button>' +
       '<button type="button" class="btn" id="redo-show">Show the correct answers</button>';
-    document.body.appendChild(redoBar);
+    var foot = $("footer.pg-bar");
+    if (foot) foot.insertBefore(redoBar, foot.firstChild); else document.body.appendChild(redoBar);
     $("#redo-check").addEventListener("click", redoCheck);
     $("#redo-show").addEventListener("click", showKeys);
     $("#res-show").addEventListener("click", showKeys);

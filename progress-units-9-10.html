@@ -81,6 +81,15 @@ textarea.free{display:block;width:100%;min-height:62px;border:1px solid var(--li
 .sugg[hidden]{display:none}
 .opts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 2px}
 .opt{border:1px solid var(--line-strong);background:var(--card);border-radius:999px;padding:3px 14px;cursor:pointer;font-weight:600}
+/* long options: only the letter is clicked, the words stay ordinary text that can be highlighted */
+.opts.col,.pick2{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;margin:6px 0 4px}
+.orow{display:flex;gap:10px;align-items:flex-start}
+.orow .opt{flex:none;width:2.1em;height:2.1em;padding:0;border-radius:50%;line-height:1;text-align:center}
+.otext{min-width:0;padding-top:.2em}
+.pairslots{display:none;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.pairslots.on{display:flex}
+.pairslots select{display:none}
+body mark.ih-hl{color:#1c1917}
 .opt b{color:var(--brand);margin-right:4px}
 .opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .opt[aria-pressed="true"] b{color:var(--on-brand)}
@@ -154,12 +163,9 @@ table.form .q input{max-width:calc(100% - 2em)}
 .qlist .stem{margin:0 0 4px}
 .qi.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .ans{margin-left:1.7em}
-.opts.col{flex-direction:column;align-items:flex-start}
-.opts.col .opt{border-radius:12px;text-align:left}
 .legend{list-style:none;padding:8px 12px !important;border:1px dashed var(--line-strong);border-radius:12px;background:var(--page)}
 .legend li{margin:2px 0 !important}
 .legend b{color:var(--brand);margin-right:6px}
-.pairrow{display:flex;flex-wrap:wrap;gap:8px 18px}
 .hint{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
 .egline{margin:0}
 .box .w.used{opacity:.55;text-decoration:line-through}
@@ -193,6 +199,89 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
   .jump{display:inline-block;font-weight:700;margin-bottom:8px}
   .qs{scroll-margin-top:calc(var(--bar,0px) + 8px)}
 }
+/* ---- exam frame, as in the mock tests (Listening and Reading) ---- */
+.exam .topbar{position:static;flex-wrap:nowrap}
+.brand-mark{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--on-brand);font-size:.8rem;font-weight:800}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.toolbar-title{margin:0 auto 0 0;font-weight:600;color:var(--muted)}
+.toolbar .who,.answered{margin:0;color:var(--muted);font-size:.9rem}
+.answered strong{color:var(--ink)}
+.toolbar .btn{padding:6px 16px}
+.exam main.wrap{max-width:none;padding:0}
+.exam .sec-score{margin:8px 20px 0}
+.exam .blk{padding:18px 20px;margin-bottom:20px}
+.exam .blk h3{color:var(--heading);font-size:1.15rem;margin:0 0 10px}
+.exam .instr,.exam .blk ul.legend.key{background:var(--brand-soft);border:0;border-left:4px solid var(--brand);border-radius:12px;padding:10px 14px !important;margin:0 0 14px;font-size:.95rem}
+.exam .instr p{margin:0 0 4px}
+.exam .instr p:last-child{margin:0}
+.spend{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+/* the exam paper has no how-to line above a word box */
+body .ihd-hint{display:none!important}
+.exam .qn{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 4px;border-radius:8px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.82rem;line-height:1;vertical-align:middle}
+.exam .opt b{color:var(--brand)}
+/* the number sits inside the left edge of its answer box */
+.exam .q>.qn:has(+ input),.exam .q>.qn:has(+ select:not([tabindex])){position:relative;z-index:1;left:3px;margin:0 -30px 0 0;pointer-events:none}
+.exam .q:has(> .qn){white-space:nowrap}
+.exam .q .fix{white-space:normal}
+.exam .q>.qn+input.gap,.exam .q>.qn+select.gap:not([tabindex]){height:2.2rem;padding-left:36px}
+.exam .qlist .ans{margin-left:32px}
+.exam .qlist .ans .gap,.exam .qi.row .q .gap{height:2.2rem}
+.exam table.form .q input{max-width:100%}
+/* bottom bar: passages or sections, the open one shows its question numbers */
+.pg-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:6px 22px;padding:6px 16px 8px;background:var(--card);border-top:1px solid var(--line);font-size:1rem}
+.pg{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pg-seg{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.pg-seg i{display:block;width:0;height:100%;background:var(--brand);transition:width .2s ease}
+.pg-row{display:flex;align-items:center;gap:10px}
+.pg-bar .tab.pg-label{flex:none;text-transform:uppercase;letter-spacing:.02em;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--heading)}
+.pg-bar .tab.pg-label:hover{background:var(--brand-soft)}
+.pg-bar .tab.pg-label[aria-selected="true"]{background:transparent;color:var(--brand);border-color:var(--brand)}
+.pg-count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.pg-count b{color:var(--heading)}
+.pg-chips{display:none;flex-wrap:wrap;gap:4px}
+.pg:has(.tab[aria-selected="true"]) .pg-chips{display:flex}
+.pg:has(.tab[aria-selected="true"]) .pg-count{display:none}
+.nav-btn{display:inline-grid;place-items:center;width:25px;height:25px;padding:0;border-radius:6px;border:1px solid var(--brand);background:var(--card);color:var(--brand);font-weight:700;font-size:.75rem;line-height:1;cursor:pointer}
+.nav-btn.answered{background:var(--brand);color:var(--on-brand)}
+.nav-btn.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.nav-btn.bad{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.pg-bar .redobar{position:static;flex-basis:100%;border:0;border-bottom:1px solid var(--line);padding:2px 0 8px}
+.splitter{display:none}
+/* reading passage */
+.exam .passage{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.exam .passage .part-q{color:var(--muted);font-size:.9rem;font-weight:600;margin:0 0 6px}
+.exam .passage h3{font-size:1.75rem;line-height:1.3;margin:0 0 10px}
+@media (min-width:900px){
+  body.exam{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  body.exam main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  body.exam .sec.on{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  body.exam.listening .sec.on{display:block;overflow-y:auto;padding:18px max(18px,calc((100% - 900px) / 2)) 40px}
+  body.exam.listening .sec-score{margin:0 2px 10px}
+  body.exam .player{top:0}
+  body.exam .split{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,var(--left,50%)) 10px minmax(0,1fr);gap:0;align-items:stretch}
+  body.exam .split>.passage,body.exam .split>.qs{max-height:none;min-height:0;overflow-y:auto;margin:0}
+  body.exam .split>.passage{border:0;border-radius:0;padding:24px 28px 48px}
+  body.exam .split>.passage>*{max-width:44rem;margin-left:auto;margin-right:auto}
+  body.exam .split>.qs{padding:24px 28px 48px}
+  body.exam .splitter{display:block;cursor:col-resize;background:var(--line);background-clip:content-box;padding:0 4px;touch-action:none}
+  body.exam .splitter:hover,body.exam .splitter:focus-visible,body.exam .splitter.dragging{background-color:var(--brand);padding:0 3px;outline:none}
+}
+@media (max-width:899px){
+  .exam .toolbar{position:sticky;top:0;z-index:8;padding:8px 12px}
+  .exam .toolbar-title{display:none}
+  .exam .toolbar .answered{margin-left:auto}
+  .exam .pg-bar{position:sticky;bottom:0;z-index:8;padding:6px 8px 8px;gap:4px 12px}
+  .exam .pg:has(.tab[aria-selected="true"]){order:-1;flex-basis:100%}
+  .exam .pg:has(.tab[aria-selected="true"]) .pg-row{flex-wrap:wrap;justify-content:center;gap:4px}
+  .exam .pg-chips{justify-content:center;gap:3px}
+  .exam .nav-btn{width:23px;height:23px}
+  .exam .pg-count{display:none}
+  .exam .pg-bar .tab.pg-label{padding:2px 8px}
+  .exam .sec .qs,.exam.listening .sec{padding:12px 10px 0}
+  .exam.reading .split{grid-template-columns:minmax(0,1fr);gap:0}
+  .exam .passage{border-radius:0;border-width:0 0 1px;padding:16px 14px;margin:0}
+  .exam .blk{padding:14px}
+}
 /* progress test, Exercise 4: choices in equal columns under the sentence */
 #x-abc .abc,#x-abc .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:4px 0 2px 1.7em}
 #x-abc .opt,#x-abc .egopt{border-radius:12px;padding:5px 10px;text-align:left;border:1px solid var(--line-strong)}
@@ -203,7 +292,7 @@ ol.flow li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bo
 .fix.miss{color:var(--no)}
 .redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
 .redobar[hidden]{display:none}
-body.redoing{padding-bottom:160px}
+body.redoing:not(.exam){padding-bottom:160px}
 </style>
 </head>
 <body class="progress">
@@ -221,17 +310,16 @@ body.redoing{padding-bottom:160px}
   <ul id="res-secs"></ul>
   <p class="sent" id="res-sent"></p>
   <div class="actions" style="border:0;padding-top:0;margin-top:4px"><button type="button" class="btn primary" id="res-retry" hidden>Send again</button><button type="button" class="btn primary" id="res-redo" hidden></button><button type="button" class="btn" id="res-show" hidden>Show the correct answers</button><button type="button" class="btn" id="res-again">Do the test again</button></div>
-  <p class="src" id="res-note"></p>
 </div>
 <section class="sec" id="pt" role="tabpanel" aria-label="Progress Test · Units 9–10">
 <div class="sec-score" aria-live="polite"></div>
-<div class="blk" data-blk="x1" data-checkable="1"><h3>Exercise 1</h3><p class="instr">Complete the paragraph with a word or phrase from the box. There are three words or phrases which you do not need to use.</p><div class="box"><span class="w">After</span><span class="w">As</span><span class="w">First of all</span><span class="w">Finally</span><span class="w used">Where</span><span class="w">At last</span><span class="w">While</span><span class="w">Then</span><span class="w">However</span></div><div class="text"><p>Different types of water pumps are suitable for different locations. <b>0</b> <span class="eg">Where</span> communities have no access to electrical power supplies, a solar water pump is ideal. A solar water pump works by four basic steps. <span class="q"><b class="qn">1</b><select class="gap" data-id="x1-1" data-ans='[&quot;First of all&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-1"></span></span>, a set of solar panels converts sunlight into electrical flow. <span class="q"><b class="qn">2</b><select class="gap" data-id="x1-2" data-ans='[&quot;Then&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-2"></span></span> the electricity flows to a controller, which monitors the water level in the well and storage tank. <span class="q"><b class="qn">3</b><select class="gap" data-id="x1-3" data-ans='[&quot;After&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-3"></span></span> that, the electrical flow powers a pump, which moves water from the well to a storage tank. <span class="q"><b class="qn">4</b><select class="gap" data-id="x1-4" data-ans='[&quot;Finally&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-4"></span></span>, the water is distributed to water taps in individual homes. <span class="q"><b class="qn">5</b><select class="gap" data-id="x1-5" data-ans='[&quot;While&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-5"></span></span> other pumping systems can be expensive to operate, solar water pumps are relatively easy and cheap to run.</p></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x2" data-checkable="1"><h3>Exercise 2</h3><p class="instr">Match the beginnings of the sentences on the left with the endings of sentences on the right. There are three extra endings which you do not need to use.</p><ul class="legend"><li><b>A</b> to store water for when it is needed.</li><li><b>B</b> to help farmers water their crops.</li><li><b>C</b> to force water out of the ground.</li><li><b>D</b> to find fresh water underground.</li><li><b>E</b> to carry water to people’s houses.</li><li><b>F</b> to make fresh water out of seawater.</li><li><b>G</b> to hold back river water.</li><li><b>H</b> to remove waste materials from water.</li><li><b>I</b> to get drinking water out of taps.</li></ul><div class="qlist"><div class="qi row"><span><b class="qn">0</b> Desalination plants can be built</span><span class="eg">F</span></div><div class="qi row"><span><b class="qn">1</b> Filters can be used</span><span class="q"><select class="gap" data-id="x2-1" data-ans='[&quot;H&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-1"></span></span></div><div class="qi row"><span><b class="qn">2</b> Dams can be constructed</span><span class="q"><select class="gap" data-id="x2-2" data-ans='[&quot;G&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-2"></span></span></div><div class="qi row"><span><b class="qn">3</b> Irrigation systems can be set up</span><span class="q"><select class="gap" data-id="x2-3" data-ans='[&quot;B&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-3"></span></span></div><div class="qi row"><span><b class="qn">4</b> Reservoirs can be made</span><span class="q"><select class="gap" data-id="x2-4" data-ans='[&quot;A&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-4"></span></span></div><div class="qi row"><span><b class="qn">5</b> Pipes can be installed</span><span class="q"><select class="gap" data-id="x2-5" data-ans='[&quot;E&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-5"></span></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x3" data-checkable="1"><h3>Exercise 3</h3><p class="instr">Choose the correct word to complete each sentence.</p><div class="qlist"><div class="qi"><p class="stem"><b class="qn">0</b> The region has been badly <span class="eg">affected</span> / <s>resulted</s> by drought this season.</p></div><div class="qi"><p class="stem"><b class="qn">1</b> Lack of water for farming is the main <i>cause / effect</i> of hunger in many of the world’s poorest countries.</p><div class="opts" role="radiogroup" data-id="x3-1" data-ans='[&quot;cause&quot;]' aria-label="Question 1"><button type="button" class="opt" data-v="cause">cause</button><button type="button" class="opt" data-v="effect">effect</button></div><span class="fix" data-for="x3-1"></span></div><div class="qi"><p class="stem"><b class="qn">2</b> Installing a simple water pump in a village can <i>make / cause</i> people’s lives so much easier.</p><div class="opts" role="radiogroup" data-id="x3-2" data-ans='[&quot;make&quot;]' aria-label="Question 2"><button type="button" class="opt" data-v="make">make</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-2"></span></div><div class="qi"><p class="stem"><b class="qn">3</b> Poor hygiene facilities can <i>affect / cause</i> many serious diseases.</p><div class="opts" role="radiogroup" data-id="x3-3" data-ans='[&quot;cause&quot;]' aria-label="Question 3"><button type="button" class="opt" data-v="affect">affect</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-3"></span></div><div class="qi"><p class="stem"><b class="qn">4</b> Millions of people die every year as a <i>result / cause</i> of drinking polluted water.</p><div class="opts" role="radiogroup" data-id="x3-4" data-ans='[&quot;result&quot;]' aria-label="Question 4"><button type="button" class="opt" data-v="result">result</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-4"></span></div><div class="qi"><p class="stem"><b class="qn">5</b> Having access to clean water has a huge <i>effect / result</i> on people’s health.</p><div class="opts" role="radiogroup" data-id="x3-5" data-ans='[&quot;effect&quot;]' aria-label="Question 5"><button type="button" class="opt" data-v="effect">effect</button><button type="button" class="opt" data-v="result">result</button></div><span class="fix" data-for="x3-5"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x4" data-checkable="1"><h3>Exercise 4</h3><p class="instr">Choose the best alternative (A, B or C) for each of these sentences.</p><div class="qlist" id="x-abc"><div class="qi"><p class="stem"><b class="qn">0</b> A person can learn to swim at any age.</p><div class="abc"><span class="egopt on">A can ✓</span><span class="egopt">B must</span><span class="egopt">C should</span></div></div><div class="qi"><p class="stem"><b class="qn">1</b> Swimming is a cheap hobby because you ........ buy any special equipment.</p><div class="opts" role="radiogroup" data-id="x4-1" data-ans='[&quot;B&quot;]' aria-label="Question 1"><button type="button" class="opt" data-v="A"><b>A</b>couldn’t</button><button type="button" class="opt" data-v="B"><b>B</b>don’t have to</button><button type="button" class="opt" data-v="C"><b>C</b>mustn’t</button></div><span class="fix" data-for="x4-1"></span></div><div class="qi"><p class="stem"><b class="qn">2</b> Everyone taking part in the diving course ........ have a health check first.</p><div class="opts" role="radiogroup" data-id="x4-2" data-ans='[&quot;A&quot;]' aria-label="Question 2"><button type="button" class="opt" data-v="A"><b>A</b>must</button><button type="button" class="opt" data-v="B"><b>B</b>could</button><button type="button" class="opt" data-v="C"><b>C</b>might</button></div><span class="fix" data-for="x4-2"></span></div><div class="qi"><p class="stem"><b class="qn">3</b> You ........ go water-skiing unless you have had proper instruction.</p><div class="opts" role="radiogroup" data-id="x4-3" data-ans='[&quot;B&quot;]' aria-label="Question 3"><button type="button" class="opt" data-v="A"><b>A</b>don’t have to</button><button type="button" class="opt" data-v="B"><b>B</b>shouldn’t</button><button type="button" class="opt" data-v="C"><b>C</b>couldn’t</button></div><span class="fix" data-for="x4-3"></span></div><div class="qi"><p class="stem"><b class="qn">4</b> I ........ even stand up on my board when I began my windsurfing course.</p><div class="opts" role="radiogroup" data-id="x4-4" data-ans='[&quot;C&quot;]' aria-label="Question 4"><button type="button" class="opt" data-v="A"><b>A</b>mustn’t</button><button type="button" class="opt" data-v="B"><b>B</b>shouldn’t</button><button type="button" class="opt" data-v="C"><b>C</b>couldn’t</button></div><span class="fix" data-for="x4-4"></span></div><div class="qi"><p class="stem"><b class="qn">5</b> If you train hard, I think you ........ be able to win the sailing competition.</p><div class="opts" role="radiogroup" data-id="x4-5" data-ans='[&quot;C&quot;]' aria-label="Question 5"><button type="button" class="opt" data-v="A"><b>A</b>have to</button><button type="button" class="opt" data-v="B"><b>B</b>must</button><button type="button" class="opt" data-v="C"><b>C</b>might</button></div><span class="fix" data-for="x4-5"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x5" data-checkable="1"><h3>Exercise 5</h3><p class="instr">Complete these sentences with the correct form (active or passive) and tense of the verb in brackets.</p><div class="notes"><p><b class="qn">0</b> The pyramids <span class="eg">were constructed</span> around 4,000 years ago. (construct)</p><p><b class="qn">1</b> At the moment, archaeologists <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-1" data-ans='[&quot;are looking&quot;]' aria-label="Answer 1"><span class="fix" data-for="x5-1"></span> for the remains of a prehistoric city in South America. (look)</p><p><b class="qn">2</b> Even today, many fine examples of classical Greek architecture can <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-2" data-ans='[&quot;be seen&quot;]' aria-label="Answer 2"><span class="fix" data-for="x5-2"></span> in and around Athens. (see)</p><p><b class="qn">3</b> Nearly 2,000 years ago, the Romans <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-3" data-ans='[&quot;built&quot;]' aria-label="Answer 3"><span class="fix" data-for="x5-3"></span> a 120-kilometre wall across Britain. (build)</p><p><b class="qn">4</b> Historians believe that concrete <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-4" data-ans='[&quot;was used&quot;]' aria-label="Answer 4"><span class="fix" data-for="x5-4"></span> as a building material in ancient Egypt. (use)</p><p><b class="qn">5</b> Some of the best quality marble comes from Carrara in Italy – it <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-5" data-ans='[&quot;has been produced&quot;]' aria-label="Answer 5"><span class="fix" data-for="x5-5"></span> there since ancient times. (produce)</p></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x6" data-checkable="1"><h3>Exercise 6</h3><p class="instr">Complete the paragraph by writing a word from the box in each gap. There are three words which you do not need to use.</p><div class="box"><span class="w">surroundings</span><span class="w">occupant</span><span class="w">interior</span><span class="w">features</span><span class="w">architect</span><span class="w">appearance</span><span class="w used">shape</span><span class="w">purposes</span><span class="w">block</span></div><div class="text"><p>The Lowry is an arts centre located next to a canal in a former industrial area of Salford, near Manchester, in NW England. It opened in 2000. Because it is situated on a narrow point of land with water on either side, the building is constructed in the <b>0</b> <span class="eg">shape</span> of a triangle. With its smooth, metallic walls and chimney-like tower, The Lowry has an <span class="q"><b class="qn">1</b><select class="gap" data-id="x6-1" data-ans='[&quot;appearance&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-1"></span></span> like a ship when viewed from the outside. The overall look of the building fits in perfectly with its maritime and industrial <span class="q"><b class="qn">2</b><select class="gap" data-id="x6-2" data-ans='[&quot;surroundings&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-2"></span></span>. This style continues into the <span class="q"><b class="qn">3</b><select class="gap" data-id="x6-3" data-ans='[&quot;interior&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-3"></span></span> of the building too, with several <span class="q"><b class="qn">4</b><select class="gap" data-id="x6-4" data-ans='[&quot;features&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-4"></span></span>, such as the blue flooring criss-crossed with silver lines, that reflect the theme of sea travel. The space inside The Lowry is flexible, and can be used for a range of <span class="q"><b class="qn">5</b><select class="gap" data-id="x6-5" data-ans='[&quot;purposes&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-5"></span></span> such as concerts, exhibitions and conferences.</p></div><div class="actions"><span class="blk-score"></span></div></div>
+<div class="blk" data-blk="x1" data-checkable="1"><h3>Exercise 1</h3><div class="instr"><p>Complete the paragraph with a word or phrase from the box. There are three words or phrases which you do not need to use.</p></div><div class="box"><span class="w">After</span><span class="w">As</span><span class="w">First of all</span><span class="w">Finally</span><span class="w used">Where</span><span class="w">At last</span><span class="w">While</span><span class="w">Then</span><span class="w">However</span></div><div class="text"><p>Different types of water pumps are suitable for different locations. <b>0</b> <span class="eg">Where</span> communities have no access to electrical power supplies, a solar water pump is ideal. A solar water pump works by four basic steps. <span class="q"><b class="qn">1</b><select class="gap" data-id="x1-1" data-ans='[&quot;First of all&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-1"></span></span>, a set of solar panels converts sunlight into electrical flow. <span class="q"><b class="qn">2</b><select class="gap" data-id="x1-2" data-ans='[&quot;Then&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-2"></span></span> the electricity flows to a controller, which monitors the water level in the well and storage tank. <span class="q"><b class="qn">3</b><select class="gap" data-id="x1-3" data-ans='[&quot;After&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-3"></span></span> that, the electrical flow powers a pump, which moves water from the well to a storage tank. <span class="q"><b class="qn">4</b><select class="gap" data-id="x1-4" data-ans='[&quot;Finally&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-4"></span></span>, the water is distributed to water taps in individual homes. <span class="q"><b class="qn">5</b><select class="gap" data-id="x1-5" data-ans='[&quot;While&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="After">After</option><option value="As">As</option><option value="At last">At last</option><option value="Finally">Finally</option><option value="First of all">First of all</option><option value="However">However</option><option value="Then">Then</option><option value="While">While</option></select><span class="fix" data-for="x1-5"></span></span> other pumping systems can be expensive to operate, solar water pumps are relatively easy and cheap to run.</p></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x2" data-checkable="1"><h3>Exercise 2</h3><div class="instr"><p>Match the beginnings of the sentences on the left with the endings of sentences on the right. There are three extra endings which you do not need to use.</p></div><ul class="legend"><li><b>A</b> to store water for when it is needed.</li><li><b>B</b> to help farmers water their crops.</li><li><b>C</b> to force water out of the ground.</li><li><b>D</b> to find fresh water underground.</li><li><b>E</b> to carry water to people’s houses.</li><li><b>F</b> to make fresh water out of seawater.</li><li><b>G</b> to hold back river water.</li><li><b>H</b> to remove waste materials from water.</li><li><b>I</b> to get drinking water out of taps.</li></ul><div class="qlist"><div class="qi row"><span><b class="qn">0</b> Desalination plants can be built</span><span class="eg">F</span></div><div class="qi row"><span><b class="qn">1</b> Filters can be used</span><span class="q"><select class="gap" data-id="x2-1" data-ans='[&quot;H&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-1"></span></span></div><div class="qi row"><span><b class="qn">2</b> Dams can be constructed</span><span class="q"><select class="gap" data-id="x2-2" data-ans='[&quot;G&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-2"></span></span></div><div class="qi row"><span><b class="qn">3</b> Irrigation systems can be set up</span><span class="q"><select class="gap" data-id="x2-3" data-ans='[&quot;B&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-3"></span></span></div><div class="qi row"><span><b class="qn">4</b> Reservoirs can be made</span><span class="q"><select class="gap" data-id="x2-4" data-ans='[&quot;A&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-4"></span></span></div><div class="qi row"><span><b class="qn">5</b> Pipes can be installed</span><span class="q"><select class="gap" data-id="x2-5" data-ans='[&quot;E&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option></select><span class="fix" data-for="x2-5"></span></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x3" data-checkable="1"><h3>Exercise 3</h3><div class="instr"><p>Choose the correct word to complete each sentence.</p></div><div class="qlist"><div class="qi"><p class="stem"><b class="qn">0</b> The region has been badly <span class="eg">affected</span> / <s>resulted</s> by drought this season.</p></div><div class="qi"><p class="stem"><b class="qn">1</b> Lack of water for farming is the main <i>cause / effect</i> of hunger in many of the world’s poorest countries.</p><div class="opts" role="radiogroup" data-id="x3-1" data-ans='[&quot;cause&quot;]' aria-label="Question 1"><button type="button" class="opt" data-v="cause">cause</button><button type="button" class="opt" data-v="effect">effect</button></div><span class="fix" data-for="x3-1"></span></div><div class="qi"><p class="stem"><b class="qn">2</b> Installing a simple water pump in a village can <i>make / cause</i> people’s lives so much easier.</p><div class="opts" role="radiogroup" data-id="x3-2" data-ans='[&quot;make&quot;]' aria-label="Question 2"><button type="button" class="opt" data-v="make">make</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-2"></span></div><div class="qi"><p class="stem"><b class="qn">3</b> Poor hygiene facilities can <i>affect / cause</i> many serious diseases.</p><div class="opts" role="radiogroup" data-id="x3-3" data-ans='[&quot;cause&quot;]' aria-label="Question 3"><button type="button" class="opt" data-v="affect">affect</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-3"></span></div><div class="qi"><p class="stem"><b class="qn">4</b> Millions of people die every year as a <i>result / cause</i> of drinking polluted water.</p><div class="opts" role="radiogroup" data-id="x3-4" data-ans='[&quot;result&quot;]' aria-label="Question 4"><button type="button" class="opt" data-v="result">result</button><button type="button" class="opt" data-v="cause">cause</button></div><span class="fix" data-for="x3-4"></span></div><div class="qi"><p class="stem"><b class="qn">5</b> Having access to clean water has a huge <i>effect / result</i> on people’s health.</p><div class="opts" role="radiogroup" data-id="x3-5" data-ans='[&quot;effect&quot;]' aria-label="Question 5"><button type="button" class="opt" data-v="effect">effect</button><button type="button" class="opt" data-v="result">result</button></div><span class="fix" data-for="x3-5"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x4" data-checkable="1"><h3>Exercise 4</h3><div class="instr"><p>Choose the best alternative (A, B or C) for each of these sentences.</p></div><div class="qlist" id="x-abc"><div class="qi"><p class="stem"><b class="qn">0</b> A person can learn to swim at any age.</p><div class="abc"><span class="egopt on">A can ✓</span><span class="egopt">B must</span><span class="egopt">C should</span></div></div><div class="qi"><p class="stem"><b class="qn">1</b> Swimming is a cheap hobby because you ........ buy any special equipment.</p><div class="opts" role="radiogroup" data-id="x4-1" data-ans='[&quot;B&quot;]' aria-label="Question 1"><button type="button" class="opt" data-v="A"><b>A</b>couldn’t</button><button type="button" class="opt" data-v="B"><b>B</b>don’t have to</button><button type="button" class="opt" data-v="C"><b>C</b>mustn’t</button></div><span class="fix" data-for="x4-1"></span></div><div class="qi"><p class="stem"><b class="qn">2</b> Everyone taking part in the diving course ........ have a health check first.</p><div class="opts" role="radiogroup" data-id="x4-2" data-ans='[&quot;A&quot;]' aria-label="Question 2"><button type="button" class="opt" data-v="A"><b>A</b>must</button><button type="button" class="opt" data-v="B"><b>B</b>could</button><button type="button" class="opt" data-v="C"><b>C</b>might</button></div><span class="fix" data-for="x4-2"></span></div><div class="qi"><p class="stem"><b class="qn">3</b> You ........ go water-skiing unless you have had proper instruction.</p><div class="opts" role="radiogroup" data-id="x4-3" data-ans='[&quot;B&quot;]' aria-label="Question 3"><button type="button" class="opt" data-v="A"><b>A</b>don’t have to</button><button type="button" class="opt" data-v="B"><b>B</b>shouldn’t</button><button type="button" class="opt" data-v="C"><b>C</b>couldn’t</button></div><span class="fix" data-for="x4-3"></span></div><div class="qi"><p class="stem"><b class="qn">4</b> I ........ even stand up on my board when I began my windsurfing course.</p><div class="opts" role="radiogroup" data-id="x4-4" data-ans='[&quot;C&quot;]' aria-label="Question 4"><button type="button" class="opt" data-v="A"><b>A</b>mustn’t</button><button type="button" class="opt" data-v="B"><b>B</b>shouldn’t</button><button type="button" class="opt" data-v="C"><b>C</b>couldn’t</button></div><span class="fix" data-for="x4-4"></span></div><div class="qi"><p class="stem"><b class="qn">5</b> If you train hard, I think you ........ be able to win the sailing competition.</p><div class="opts" role="radiogroup" data-id="x4-5" data-ans='[&quot;C&quot;]' aria-label="Question 5"><button type="button" class="opt" data-v="A"><b>A</b>have to</button><button type="button" class="opt" data-v="B"><b>B</b>must</button><button type="button" class="opt" data-v="C"><b>C</b>might</button></div><span class="fix" data-for="x4-5"></span></div></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x5" data-checkable="1"><h3>Exercise 5</h3><div class="instr"><p>Complete these sentences with the correct form (active or passive) and tense of the verb in brackets.</p></div><div class="notes"><p><b class="qn">0</b> The pyramids <span class="eg">were constructed</span> around 4,000 years ago. (construct)</p><p><b class="qn">1</b> At the moment, archaeologists <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-1" data-ans='[&quot;are looking&quot;]' aria-label="Answer 1"><span class="fix" data-for="x5-1"></span> for the remains of a prehistoric city in South America. (look)</p><p><b class="qn">2</b> Even today, many fine examples of classical Greek architecture can <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-2" data-ans='[&quot;be seen&quot;]' aria-label="Answer 2"><span class="fix" data-for="x5-2"></span> in and around Athens. (see)</p><p><b class="qn">3</b> Nearly 2,000 years ago, the Romans <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-3" data-ans='[&quot;built&quot;]' aria-label="Answer 3"><span class="fix" data-for="x5-3"></span> a 120-kilometre wall across Britain. (build)</p><p><b class="qn">4</b> Historians believe that concrete <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-4" data-ans='[&quot;was used&quot;]' aria-label="Answer 4"><span class="fix" data-for="x5-4"></span> as a building material in ancient Egypt. (use)</p><p><b class="qn">5</b> Some of the best quality marble comes from Carrara in Italy – it <input class="gap w3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-id="x5-5" data-ans='[&quot;has been produced&quot;]' aria-label="Answer 5"><span class="fix" data-for="x5-5"></span> there since ancient times. (produce)</p></div><div class="actions"><span class="blk-score"></span></div></div><div class="blk" data-blk="x6" data-checkable="1"><h3>Exercise 6</h3><div class="instr"><p>Complete the paragraph by writing a word from the box in each gap. There are three words which you do not need to use.</p></div><div class="box"><span class="w">surroundings</span><span class="w">occupant</span><span class="w">interior</span><span class="w">features</span><span class="w">architect</span><span class="w">appearance</span><span class="w used">shape</span><span class="w">purposes</span><span class="w">block</span></div><div class="text"><p>The Lowry is an arts centre located next to a canal in a former industrial area of Salford, near Manchester, in NW England. It opened in 2000. Because it is situated on a narrow point of land with water on either side, the building is constructed in the <b>0</b> <span class="eg">shape</span> of a triangle. With its smooth, metallic walls and chimney-like tower, The Lowry has an <span class="q"><b class="qn">1</b><select class="gap" data-id="x6-1" data-ans='[&quot;appearance&quot;]' aria-label="Answer 1"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-1"></span></span> like a ship when viewed from the outside. The overall look of the building fits in perfectly with its maritime and industrial <span class="q"><b class="qn">2</b><select class="gap" data-id="x6-2" data-ans='[&quot;surroundings&quot;]' aria-label="Answer 2"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-2"></span></span>. This style continues into the <span class="q"><b class="qn">3</b><select class="gap" data-id="x6-3" data-ans='[&quot;interior&quot;]' aria-label="Answer 3"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-3"></span></span> of the building too, with several <span class="q"><b class="qn">4</b><select class="gap" data-id="x6-4" data-ans='[&quot;features&quot;]' aria-label="Answer 4"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-4"></span></span>, such as the blue flooring criss-crossed with silver lines, that reflect the theme of sea travel. The space inside The Lowry is flexible, and can be used for a range of <span class="q"><b class="qn">5</b><select class="gap" data-id="x6-5" data-ans='[&quot;purposes&quot;]' aria-label="Answer 5"><option value="">Choose…</option><option value="appearance">appearance</option><option value="architect">architect</option><option value="block">block</option><option value="features">features</option><option value="interior">interior</option><option value="occupant">occupant</option><option value="purposes">purposes</option><option value="surroundings">surroundings</option></select><span class="fix" data-for="x6-5"></span></span> such as concerts, exhibitions and conferences.</p></div><div class="actions"><span class="blk-score"></span></div></div>
 </section>
 <div class="finish" id="finish">
-  <p><b>Before you submit:</b> check that you have answered every question. When you press the button, your answers are marked, your wrong answers are shown and your score is sent to your teacher. You can then try the wrong ones again before you look at the correct answers.</p>
   <button type="button" class="btn primary" id="finish-btn">Finish and send my results</button>
 </div>
 </main>
+
 <script>
 (function(){
 var MODE = "test";
@@ -239,7 +327,7 @@ var KEY = "ih.complete45.units910.progress.v1";
 var state;
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
 state.v = state.v || {}; state.done = state.done || {};
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} paintPairs(); paintNav(); }
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/[’']/g, "").replace(/[,.;:!]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -294,6 +382,39 @@ $$(".opts[data-id]").forEach(function(g){
 function clearMark(el){
   if (el.classList) el.classList.remove("right", "wrong");
 }
+
+/* ---- "choose TWO": the letters are clicked; the two answers are kept in two hidden lists, one per question ---- */
+function pairSels(box){ return $$('select[data-pair="' + box.getAttribute("data-pairbox") + '"]'); }
+function paintPairs(){
+  $$(".pick2").forEach(function(box){
+    var sels = pairSels(box), slots = box.nextElementSibling;
+    var hide = MODE === "test" && !(state.fin && state.fin.shown);
+    var locked = sels.some(function(s){ return s.disabled; }), keys = answers(sels[0]);
+    $$(".opt", box).forEach(function(b){
+      var v = b.getAttribute("data-v"), at = sels.filter(function(s){ return s.value === v; })[0];
+      b.setAttribute("aria-pressed", String(!!at));
+      b.classList.toggle("right", !!at && at.classList.contains("right"));
+      b.classList.toggle("wrong", !!at && at.classList.contains("wrong"));
+      b.classList.toggle("answer", !at && !hide && locked && keys.indexOf(v) >= 0);
+    });
+    sels.forEach(function(s){ $('.pickv[data-for="' + s.getAttribute("data-id") + '"]', slots).textContent = s.value || "(blank)"; });
+    slots.classList.toggle("on", sels.some(function(s){ return s.disabled || s.classList.contains("right") || s.classList.contains("wrong"); }));
+  });
+}
+$$(".pick2").forEach(function(box){
+  $$(".opt", box).forEach(function(b){
+    b.addEventListener("click", function(){
+      var sels = pairSels(box), v = b.getAttribute("data-v");
+      var open = sels.filter(function(s){ return !s.disabled; });
+      var el = sels.filter(function(s){ return s.value === v; })[0], next = v;
+      if (el) { if (el.disabled) return; next = ""; }
+      else el = open.filter(function(s){ return !s.value; })[0] || (open.length === 1 ? open[0] : null);
+      if (!el) return; /* two letters are chosen already: one has to be removed first */
+      el.value = next;
+      el.dispatchEvent(new Event("change", {bubbles: true}));
+    });
+  });
+});
 
 /* ---- checking ---- */
 function items(blk){ return $$(".gap[data-ans], .opts[data-ans]", blk); }
@@ -385,6 +506,7 @@ $$(".blk").forEach(function(blk){
   if (MODE !== "test" && state.done[b] && state.done[b] !== "seen" && chk) checkBlock(blk);
 });
 
+paintPairs();
 $$("[data-jump]").forEach(function(a){
   a.addEventListener("click", function(e){ e.preventDefault(); document.getElementById(a.getAttribute("data-jump")).scrollIntoView(); });
 });
@@ -394,12 +516,73 @@ document.addEventListener("play", function(e){
 
 /* ---- height of the headbar while it stays on screen ---- */
 function barHeight(){
-  var bar = $(".topbar");
+  var bar = $(".toolbar") || $(".topbar");
   document.documentElement.style.setProperty("--bar", (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + "px");
 }
-if (window.ResizeObserver) new ResizeObserver(barHeight).observe($(".topbar"));
+if (window.ResizeObserver) new ResizeObserver(barHeight).observe($(".toolbar") || $(".topbar"));
 window.addEventListener("resize", barHeight);
 barHeight();
+
+/* ---- exam frame: answered count, question numbers in the bottom bar, draggable divider ---- */
+function numEl(n){ return $$(".sec .gap[data-ans], .sec .opts[data-ans]").filter(function(el){ return numOf(el.getAttribute("data-id")) === String(n); })[0]; }
+function filled(el){ return !!(el.classList.contains("opts") ? state.v[el.getAttribute("data-id")] : el.value); }
+function paintNav(){
+  var total = 0;
+  $$(".pg").forEach(function(g){
+    var chips = $$(".nav-btn", g), k = 0;
+    chips.forEach(function(b){
+      var el = numEl(b.getAttribute("data-nav")), on = filled(el), list = el.classList.contains("opts");
+      var ok = list ? !!$(".opt.right", el) : el.classList.contains("right");
+      var bad = !ok && (list ? el.hasAttribute("data-frozen") || !!$(".opt.wrong", el) : el.classList.contains("wrong"));
+      b.classList.toggle("answered", on && !ok && !bad);
+      b.classList.toggle("ok", ok);
+      b.classList.toggle("bad", bad);
+      if (on) k++;
+    });
+    total += k;
+    $(".pg-count b", g).textContent = k;
+    $(".pg-seg i", g).style.width = Math.round(k * 100 / chips.length) + "%";
+  });
+  var a = $("#answered"); if (a) a.textContent = total;
+}
+$$(".nav-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var el = numEl(b.getAttribute("data-nav"));
+    openSec(el.closest(".sec").id);
+    var seen = el.offsetParent;
+    (seen ? el : el.closest(".blk")).scrollIntoView({block: seen ? "center" : "start"});
+    if (seen && /^(INPUT|SELECT)$/.test(el.tagName)) el.focus({preventScroll: true});
+  });
+});
+$$(".splitter").forEach(function(sp){
+  var split = sp.parentNode;
+  function set(p){
+    p = Math.max(20, Math.min(80, p));
+    $$(".split").forEach(function(s){ s.style.setProperty("--left", p + "%"); });
+    $$(".splitter").forEach(function(s){ s.setAttribute("aria-valuenow", Math.round(p)); });
+  }
+  sp.addEventListener("pointerdown", function(e){ e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); });
+  sp.addEventListener("pointermove", function(e){
+    if (!sp.classList.contains("dragging")) return;
+    var r = split.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100);
+  });
+  ["pointerup", "pointercancel"].forEach(function(t){ sp.addEventListener(t, function(){ sp.classList.remove("dragging"); }); });
+  sp.addEventListener("keydown", function(e){
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); set(+sp.getAttribute("aria-valuenow") + (e.key === "ArrowLeft" ? -5 : 5));
+  });
+});
+/* the score box sits at the top of the questions that are open */
+function placeResult(){
+  var panel = $("#result");
+  if (!panel || !document.body.classList.contains("exam")) return;
+  var pane = $(".sec.on .qs") || $(".sec.on");
+  if (pane && panel.parentNode !== pane) pane.insertBefore(panel, pane.firstChild);
+}
+function toTop(){
+  window.scrollTo({top: 0});
+  $$(".exam .split > *, .exam.listening .sec").forEach(function(el){ el.scrollTop = 0; });
+}
 
 /* ---- tabs ---- */
 function openSec(id){
@@ -407,6 +590,7 @@ function openSec(id){
   $$(".sec").forEach(function(s){ var on = s.id === id; s.classList.toggle("on", on); if (on) found = true; });
   if (!found) { id = $(".sec").id; $(".sec").classList.add("on"); }
   $$(".tab").forEach(function(t){ t.setAttribute("aria-selected", String(t.getAttribute("data-sec") === id)); });
+  placeResult();
   if (ready) try { history.replaceState(null, "", "#" + id); } catch (e) {}
 }
 $$(".tab").forEach(function(t){
@@ -417,6 +601,7 @@ openSec((location.hash || "").slice(1) || (state.last || ""));
 ready = true;
 window.addEventListener("hashchange", function(){ openSec(location.hash.slice(1)); });
 refresh();
+paintNav();
 
 /* ---- name + sending to the portal: compulsory test (on Finish) and homework (after each Check) ---- */
 if (MODE === "test" || MODE === "homework") (function(){
@@ -433,7 +618,7 @@ if (MODE === "test" || MODE === "homework") (function(){
   var who = $("#who"), panel = $("#result"), finishBox = $("#finish");
   var overlay = null, after = null, hwStatus = "", hwBusy = false, hwAgain = false;
 
-  function setInert(on){ $$("nav.topbar, .topbar, main").forEach(function(el){ if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); }); }
+  function setInert(on){ $$(".topbar, .toolbar, main, footer").forEach(function(el){ if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); }); }
   function drawWho(){
     var n = token() ? "" : storedName();
     if (state.fin) { who.hidden = true; return; }
@@ -636,7 +821,7 @@ if (MODE === "test" || MODE === "homework") (function(){
   }
   function goTo(el){
     openSec(el.closest(".sec").id);
-    el.scrollIntoView({block: "center"});
+    (el.offsetParent ? el : el.closest(".blk")).scrollIntoView({block: el.offsetParent ? "center" : "start"});
   }
   function startRedo(fresh){
     state.fin.redo = true;
@@ -698,9 +883,6 @@ if (MODE === "test" || MODE === "homework") (function(){
     again.hidden = !can || !!state.fin.redo;
     again.textContent = "Try the wrong answers again (" + missed.length + ")";
     $("#res-show").hidden = !can;
-    $("#res-note").textContent = can
-      ? "Your wrong answers are marked ✗. Try them again before you look at the correct answers: your score above does not change."
-      : "Scroll down to see what was right and wrong.";
   }
   function redoSetup(){
     redoBar = document.createElement("div");
@@ -708,7 +890,8 @@ if (MODE === "test" || MODE === "homework") (function(){
     redoBar.innerHTML = '<span id="redo-status" role="status"></span>' +
       '<button type="button" class="btn primary" id="redo-check">Check</button>' +
       '<button type="button" class="btn" id="redo-show">Show the correct answers</button>';
-    document.body.appendChild(redoBar);
+    var foot = $("footer.pg-bar");
+    if (foot) foot.insertBefore(redoBar, foot.firstChild); else document.body.appendChild(redoBar);
     $("#redo-check").addEventListener("click", redoCheck);
     $("#redo-show").addEventListener("click", showKeys);
     $("#res-show").addEventListener("click", showKeys);
@@ -745,12 +928,12 @@ if (MODE === "test" || MODE === "homework") (function(){
     var m = mark();
     findMissed();
     state.fin = {correct: m.correct, total: m.total, sections: m.sections, wrong: m.wrong, written: m.written, first: copy(state.v), sent: false, sending: false, err: ""};
-    save(); drawResult(); send(); window.scrollTo({top: 0});
+    save(); drawResult(); send(); toTop();
   });
   $("#res-retry").addEventListener("click", send);
   $("#res-again").addEventListener("click", function(){
     if (!confirm("Start the test again? Your answers will be cleared. When you finish again, the new result is sent to your teacher too.")) return;
-    state.v = {}; state.done = {}; delete state.fin; save(); location.reload();
+    state.v = {}; state.done = {}; delete state.fin; save(); if (window.IHAnnotate) window.IHAnnotate.clearAll(); location.reload();
   });
 
   if (state.fin) {
@@ -772,5 +955,6 @@ if (MODE === "test" || MODE === "homework") (function(){
 })();
 </script>
 <script src="https://ieltsharper.github.io/portal/ih-drag.js" defer></script>
+
 </body>
 </html>

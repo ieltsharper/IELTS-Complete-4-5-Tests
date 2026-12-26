@@ -33,7 +33,7 @@ patch('</style>', """/* progress test, Exercise 4: choices in equal columns unde
 .fix.miss{color:var(--no)}
 .redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
 .redobar[hidden]{display:none}
-body.redoing{padding-bottom:160px}
+body.redoing:not(.exam){padding-bottom:160px}
 </style>""")
 patch('  var right = 0, list = items(blk), res = [], used = {};\n',
       '  var right = 0, list = items(blk), res = [], used = {};\n'
@@ -128,6 +128,12 @@ def ans_attr(answers):
     return attr(json.dumps(answers, ensure_ascii=False))
 
 
+def option_row(v, label):
+    """Only the letter is a button; the words stay ordinary text, so they can be highlighted."""
+    return ('<div class="orow"><button type="button" class="opt" data-v="%s" aria-pressed="false" aria-label="%s">%s</button>'
+            '<span class="otext">%s</span></div>') % (attr(v), attr('%s. %s' % (v, label)), H.escape(v), H.escape(label))
+
+
 class Page:
     """Makes the controls of one page and remembers which question numbers were used."""
 
@@ -140,11 +146,11 @@ class Page:
         self.used.append(n)
         return '%s-%d' % (self.prefix, n), self.key[n]
 
-    def text(self, n, size='', digits=False):
+    def text(self, n, size='', digits=False, number=True):
         cid, ans = self._take(n)
-        return ('<span class="q"><b class="qn">%d</b><input class="gap %s" type="text" autocomplete="off" autocapitalize="off" '
+        return ('<span class="q">%s<input class="gap %s" type="text" autocomplete="off" autocapitalize="off" '
                 'spellcheck="false" data-id="%s" data-ans=\'%s\'%s aria-label="Answer %d"><span class="fix" data-for="%s"></span></span>'
-                ) % (n, size, cid, ans_attr(ans), ' data-num="1"' if digits else '', n, cid)
+                ) % ('<b class="qn">%d</b>' % n if number else '', size, cid, ans_attr(ans), ' data-num="1"' if digits else '', n, cid)
 
     def select(self, n, options, pair=None, number=True):
         cid, ans = self._take(n)
@@ -157,12 +163,27 @@ class Page:
     def choice(self, n, options, column=False):
         """options: list of (value, label); label '' shows the value only."""
         cid, ans = self._take(n)
-        btns = ''.join(
-            '<button type="button" class="opt" data-v="%s">%s</button>' % (
-                attr(v), ('<b>%s</b>%s' % (H.escape(v), H.escape(label))) if label else H.escape(v))
-            for v, label in options)
+        if column:
+            btns = ''.join(option_row(v, label) for v, label in options)
+        else:
+            btns = ''.join(
+                '<button type="button" class="opt" data-v="%s">%s</button>' % (
+                    attr(v), ('<b>%s</b>%s' % (H.escape(v), H.escape(label))) if label else H.escape(v))
+                for v, label in options)
         return ('<div class="opts%s" role="radiogroup" data-id="%s" data-ans=\'%s\' aria-label="Question %d">%s</div>'
                 '<span class="fix" data-for="%s"></span>') % (' col' if column else '', cid, ans_attr(ans), n, btns, cid)
+
+    def pair(self, a, b, pair, options):
+        """Choose TWO: options to click, plus the two hidden answers (questions a and b)."""
+        slots = []
+        for n in (a, b):
+            cid, ans = self._take(n)
+            opts = ''.join('<option value="%s">%s</option>' % (v, v) for v, _ in options)
+            slots.append(('<span class="q"><b class="qn">%d</b><select class="gap" data-id="%s" data-ans=\'%s\' data-pair="%s" '
+                          'aria-label="Answer %d" tabindex="-1"><option value=""></option>%s</select><b class="pickv" data-for="%s"></b>'
+                          '<span class="fix" data-for="%s"></span></span>') % (n, cid, ans_attr(ans), pair, n, opts, cid, cid))
+        return ('<div class="pick2" data-pairbox="%s" role="group" aria-label="Questions %d and %d">%s</div>'
+                '<div class="pairslots">%s</div>') % (pair, a, b, ''.join(option_row(v, t) for v, t in options), ''.join(slots))
 
     def fill(self, template, **kw):
         """Replace {7} by the typed gap of question 7."""
@@ -181,7 +202,7 @@ def section(sid, title, lead, inner):
 
 
 def instr(*lines):
-    return ''.join('<p class="instr">%s</p>' % x for x in lines)
+    return '<div class="instr">%s</div>' % ''.join('<p>%s</p>' % x for x in lines)
 
 
 TWO_NUM = 'Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each answer.'
@@ -199,8 +220,9 @@ def qlist(items):
         '<div class="qi"><p class="stem"><b class="qn">%d</b> %s</p>%s</div>' % it for it in items)
 
 
-def legend(pairs):
-    return '<ul class="legend">%s</ul>' % ''.join('<li><b>%s</b> %s</li>' % p for p in pairs)
+def legend(pairs, key=False):
+    """key: the TRUE / FALSE / NOT GIVEN explanation, shown in the instruction box as in the exam."""
+    return '<ul class="legend%s">%s</ul>' % (' key' if key else '', ''.join('<li><b>%s</b> %s</li>' % p for p in pairs))
 
 
 # ---------------------------------------------------------------- Listening
@@ -248,7 +270,7 @@ def listening():
         'Label the plan below.', 'Write the correct letter, <b>A–I</b>, next to questions 16–20.') +
         '<figure class="pic wide"><a href="images/orana-plan.jpg" target="_blank" rel="noopener">'
         '<img src="images/orana-plan.jpg" width="1462" height="677" alt="Plan of Orana Wildlife Park with places marked A to I"></a>'
-        '<figcaption>Tap the plan to open it larger.</figcaption></figure>' +
+        '</figure>' +
         '<div class="qlist two">' + ''.join(
             '<div class="qi row"><span><b class="qn">%d</b> %s</span>%s</div>' % (n, label, p.select(n, letters9, number=False))
             for n, label in ((16, 'New Zealand birds'), (17, 'African village'), (18, 'Picnic area'),
@@ -318,7 +340,7 @@ def listening():
 def passage(n):
     d = PASSAGES[str(n)]
     out = ['<article class="passage" aria-label="Reading Passage %d">' % n,
-           '<a class="ih-link jump" href="#q%d" data-jump="q%d">Go to the questions &rarr;</a>' % (n, n),
+           '<p class="part-q">Reading Passage %d</p>' % n,
            '<h3>%s</h3>' % H.escape(d['title']),
            '<p class="standfirst">%s</p>' % H.escape(d['standfirst']),
            '<figure class="pic"><img src="images/%s" width="%d" height="%d" alt="%s"></figure>' % (
@@ -330,13 +352,19 @@ def passage(n):
     return ''.join(out)
 
 
+SPLITTER = ('<div class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize the passage and the questions" '
+            'aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" tabindex="0"></div>')
+
+
 def split(n, blocks):
-    return '<div class="split">%s<div class="qs" id="q%d">%s</div></div>' % (passage(n), n, blocks)
+    spend = ('<p class="spend">You should spend about 20 minutes on <b>Questions %s</b>, which are based on Reading Passage %d below.</p>'
+             ) % (('1–13', '14–26', '27–40')[n - 1], n)
+    return '<div class="split">%s%s<div class="qs" id="q%d">%s%s</div></div>' % (passage(n), SPLITTER, n, spend, blocks)
 
 
 def reading():
     p = Page('r', READING)
-    letters8, letters5, letters6 = list('ABCDEFGH'), list('ABCDE'), list('ABCDEF')
+    letters8, letters6 = list('ABCDEFGH'), list('ABCDEF')
 
     def tf(n, stem, opts):
         return (n, stem, p.choice(n, [(o, '') for o in opts]))
@@ -355,7 +383,7 @@ def reading():
         + block('r-b2', 'Questions 6–10', instr('Do the following statements agree with the information given in Reading Passage 1?', 'Write')
                 + legend([('TRUE', 'if the statement agrees with the information'),
                           ('FALSE', 'if the statement contradicts the information'),
-                          ('NOT GIVEN', 'if there is no information on this')])
+                          ('NOT GIVEN', 'if there is no information on this')], key=True)
                 + qlist([tf(n, s, ('TRUE', 'FALSE', 'NOT GIVEN')) for n, s in (
                     (6, 'William used the electricity he created for village transport.'),
                     (7, 'At first, William’s achievement was ignored by local people.'),
@@ -364,16 +392,14 @@ def reading():
                     (10, 'The health of the villagers has improved since the windmill was built.'))]))
         + block('r-b3', 'Questions 11–13', instr(
             'Answer the questions below.', 'Use <b>NO MORE THAN ONE WORD and/or a NUMBER</b> from the passage for each answer.')
-            + qlist([(n, s, '<div class="ans">%s</div>' % p.text(n, 'w2')) for n, s in (
+            + qlist([(n, s, '<div class="ans">%s</div>' % p.text(n, 'w2', number=False)) for n, s in (
                 (11, 'How tall was the final tower that William built?'),
                 (12, 'What did the villagers use for fuel before the windmill was built?'),
                 (13, 'What school subject has become more popular in William’s village?'))])))
 
     def two(a, b, pair, lead, sentence, options):
         return block('r-' + pair, 'Questions %d–%d' % (a, b), instr(
-            'Choose <b>TWO</b> letters, <b>A–E</b>.', lead, sentence) + legend(options)
-            + '<div class="pairrow">%s%s</div>' % (p.select(a, letters5, pair), p.select(b, letters5, pair))
-            + '<p class="hint">Put one letter in each box. The order does not matter.</p>')
+            'Choose <b>TWO</b> letters, <b>A–E</b>.', lead, sentence) + p.pair(a, b, pair, options))
 
     s2 = split(2, block('r-b4', 'Questions 14–18', instr(
         'Reading Passage 2 has eight paragraphs, <b>A–H</b>.', 'Which paragraph contains the following information?',
@@ -420,7 +446,7 @@ def reading():
         'Do the following statements agree with the views of the writer in Reading Passage 3?', 'Write')
         + legend([('YES', 'if the statement agrees with the views of the writer'),
                   ('NO', 'if the statement contradicts the views of the writer'),
-                  ('NOT GIVEN', 'if it is impossible to say what the writer thinks about this')])
+                  ('NOT GIVEN', 'if it is impossible to say what the writer thinks about this')], key=True)
         + qlist([tf(n, s, ('YES', 'NO', 'NOT GIVEN')) for n, s in (
             (32, 'Screen reading has reduced the number of books and newspapers people read.'),
             (33, 'Screen literacy requires a wider range of visual skills than book-based literacy.'),
@@ -437,9 +463,8 @@ def reading():
 
     if sorted(p.used) != sorted(READING):
         die('reading numbers: %r' % sorted(set(READING) ^ set(p.used)))
-    lead = 'You should spend about 20 minutes on Questions %s, which are based on Reading Passage %d below.'
-    return [('p%d' % i, 'Passage %d' % i, section('p%d' % i, 'Reading Passage %d' % i, lead % (q, i), body))
-            for i, q, body in ((1, '1–13', s1), (2, '14–26', s2), (3, '27–40', s3))]
+    return [('p%d' % i, 'Passage %d' % i, section('p%d' % i, 'Reading Passage %d' % i, '', body))
+            for i, body in ((1, s1), (2, s2), (3, s3))]
 
 
 # ---------------------------------------------------------------- Progress test, Units 9-10
@@ -578,25 +603,58 @@ HERO_EXTRA = (
     '<button type="button" class="btn primary" id="res-redo" hidden></button>'
     '<button type="button" class="btn" id="res-show" hidden>Show the correct answers</button>'
     '<button type="button" class="btn" id="res-again">Do the test again</button></div>\n'
-    '  <p class="src" id="res-note"></p>\n'
     '</div>')
 AFTER = (
     '<div class="finish" id="finish">\n'
-    '  <p><b>Before you submit:</b> check that you have answered every question. When you press the button, your answers are marked, '
-    'your wrong answers are shown and your score is sent to your teacher. You can then try the wrong ones again before you look at the correct answers.</p>\n'
     '  <button type="button" class="btn primary" id="finish-btn">Finish and send my results</button>\n'
     '</div>')
 
-for cfg in PAGES:
-    secs = cfg['build']()
+# ---- the frame around the questions
+BACK = ('<a class="topbar-link" href="https://ieltsharper.github.io/portal/" aria-label="Back to the portal" '
+        'title="Back to the portal">&larr;</a>')
+RANGES = {'listening': ((1, 10), (11, 20), (21, 30), (31, 40)), 'reading': ((1, 13), (14, 26), (27, 40))}
+
+
+def exam_frame(cfg, secs):
+    """Listening and Reading look like the mock tests: toolbar with Submit on top, passages or sections in a bottom bar."""
+    top = ('<div class="topbar">\n  %s\n  <span class="brand-mark" aria-hidden="true">IH</span>\n  <h1>Complete IELTS 4-5 · Practice Test</h1>\n</div>\n'
+           '<div class="toolbar">\n  <p class="toolbar-title">%s</p>\n  <p class="who" id="who" hidden></p>\n'
+           '  <p class="answered"><strong id="answered">0</strong> / 40 answered</p>\n'
+           '  <span id="finish"><button type="button" class="btn primary" id="finish-btn">Submit</button></span>\n</div>'
+           ) % (BACK, cfg['cls'].capitalize())
+    groups = ''
+    for (sid, label, _), (a, b) in zip(secs, RANGES[cfg['cls']]):
+        chips = ''.join('<button type="button" class="nav-btn" data-nav="%d" aria-label="Question %d">%d</button>' % (n, n, n)
+                        for n in range(a, b + 1))
+        groups += ('<div class="pg"><div class="pg-seg" aria-hidden="true"><i></i></div><div class="pg-row">'
+                   '<button type="button" class="tab pg-label" data-sec="%s" aria-selected="false">%s</button>'
+                   '<span class="pg-count"><b>0</b> of %d</span><div class="pg-chips">%s</div></div></div>') % (sid, label, b - a + 1, chips)
+    return top, '<footer class="pg-bar" aria-label="Sections and progress">%s</footer>' % groups
+
+
+def plain_frame(cfg, secs):
     btns = ''.join('<button type="button" class="tab" role="tab" data-sec="%s" aria-selected="false">%s</button>' % (sid, label)
                    for sid, label, _ in secs)
     tabs = '<div class="tabs%s" role="tablist" aria-label="Sections">%s</div>' % (' solo' if len(secs) == 1 else '', btns)
+    return ('<div class="topbar">\n  %s\n  <h1>%s</h1>\n  <span class="meta">%s</span>\n%s\n  <p class="who" id="who" hidden></p>\n</div>'
+            ) % (BACK, cfg['h1'], cfg['meta'], tabs), ''
+
+
+# highlight and note tool (the same files as on the other reading pages)
+NOTES = ('<link rel="stylesheet" href="ih-annotate.css">\n'
+         '<script src="ih-annotate.js" data-roots=".passage, .sec .blk" '
+         'data-skip=".fix, .blk-score, .actions, .pairslots, .player" defer></script>')
+
+for cfg in PAGES:
+    secs = cfg['build']()
+    exam = cfg['cls'] in RANGES
+    top, bottom = (exam_frame if exam else plain_frame)(cfg, secs)
     page = TPL
-    for k, val in (('@@TITLE@@', cfg['title']), ('@@H1@@', cfg['h1']), ('@@META@@', cfg['meta']),
-                   ('@@BODY@@', cfg['cls']), ('@@MODE@@', 'test'), ('@@KEY@@', cfg['key']), ('@@TESTID@@', cfg['testid']),
-                   ('@@HERO_EXTRA@@', HERO_EXTRA), ('@@AFTER@@', AFTER), ('@@TABS@@', tabs),
-                   ('@@SECTIONS@@', '\n'.join(s for _, _, s in secs))):
+    for k, val in (('@@TITLE@@', cfg['title']), ('@@TOP@@', top), ('@@BOTTOM@@', bottom),
+                   ('@@BODY@@', cfg['cls'] + (' exam' if exam else '')), ('@@MODE@@', 'test'), ('@@KEY@@', cfg['key']),
+                   ('@@TESTID@@', cfg['testid']), ('@@HERO_EXTRA@@', HERO_EXTRA), ('@@AFTER@@', '' if exam else AFTER),
+                   ('@@SECTIONS@@', '\n'.join(s for _, _, s in secs)),
+                   ('@@NOTES@@', NOTES if cfg['cls'] in ('reading', 'listening') else '')):
         page = page.replace(k, val)
     if '@@' in page:
         die('unreplaced placeholder in %s: %s' % (cfg['file'], re.findall(r'@@\w+@@', page)[:3]))
