@@ -23,7 +23,14 @@ def patch(old, new):
 
 
 # submitting marks the answers but does not show the correct ones: the student may try again first
-patch('</style>', """.fix.miss{color:var(--no)}
+patch('</style>', """/* progress test, Exercise 4: choices in equal columns under the sentence */
+#x-abc .abc,#x-abc .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:4px 0 2px 1.7em}
+#x-abc .opt,#x-abc .egopt{border-radius:12px;padding:5px 10px;text-align:left;border:1px solid var(--line-strong)}
+#x-abc .egopt{color:var(--muted);border-style:dashed}
+#x-abc .egopt.on{color:var(--brand);border-color:var(--brand);font-weight:700}
+.qlist .fix:empty{display:none}
+@media (max-width:480px){#x-abc .abc,#x-abc .opts{grid-template-columns:minmax(0,1fr)}}
+.fix.miss{color:var(--no)}
 .redobar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--brand);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-weight:700}
 .redobar[hidden]{display:none}
 body.redoing{padding-bottom:160px}
@@ -168,9 +175,9 @@ def block(bid, head, body):
 
 
 def section(sid, title, lead, inner):
-    return ('<section class="sec" id="%s" role="tabpanel">\n<div class="sec-head"><h2>%s</h2>%s'
-            '<div class="sec-score" aria-live="polite"></div></div>\n%s\n</section>') % (
-        sid, title, '<p class="src">%s</p>' % lead if lead else '', inner)
+    return ('<section class="sec" id="%s" role="tabpanel" aria-label="%s">\n%s'
+            '<div class="sec-score" aria-live="polite"></div>\n%s\n</section>') % (
+        sid, title, '<p class="src sec-lead">%s</p>' % lead if lead else '', inner)
 
 
 def instr(*lines):
@@ -503,8 +510,8 @@ def progress():
         return '<div class="qi"><p class="stem"><b class="qn">%d</b> %s</p>%s</div>' % (
             k, stem, choice(4, k, [('A', a), ('B', b), ('C', c)]))
 
-    ex4 = ('<div class="qlist"><div class="qi"><p class="stem"><b class="qn">0</b> A person can learn to swim at any age.</p>'
-           '<p class="egline"><span class="eg">A can ✓</span> B must &nbsp; C should</p></div>') + ''.join([
+    ex4 = ('<div class="qlist" id="x-abc"><div class="qi"><p class="stem"><b class="qn">0</b> A person can learn to swim at any age.</p>'
+           '<div class="abc"><span class="egopt on">A can ✓</span><span class="egopt">B must</span><span class="egopt">C should</span></div></div>') + ''.join([
         abc(1, 'Swimming is a cheap hobby because you ........ buy any special equipment.', 'couldn’t', 'don’t have to', 'mustn’t'),
         abc(2, 'Everyone taking part in the diving course ........ have a health check first.', 'must', 'could', 'might'),
         abc(3, 'You ........ go water-skiing unless you have had proper instruction.', 'don’t have to', 'shouldn’t', 'couldn’t'),
@@ -550,21 +557,17 @@ def progress():
 BOOK = 'Complete IELTS Bands 4-5'
 PAGES = [
     dict(file='listening.html', build=listening, key='ih.complete45.practice.listening.v1', testid='complete45-practice-listening',
-         title='Complete IELTS 4-5 · Practice Test Listening', eyebrow=BOOK + ' · Practice test', h1='Listening',
-         cls='listening', glabel='Listening test · 40 questions',
-         sub='Four sections, 40 questions. Each section has its own recording. Answer all four sections, then press <b>Finish and send my results</b> at the bottom of the page.'),
+         title='Complete IELTS 4-5 · Practice Test Listening', h1='Practice Test · Listening',
+         cls='listening', meta='40 questions'),
     dict(file='reading.html', build=reading, key='ih.complete45.practice.reading.v1', testid='complete45-practice-reading',
-         title='Complete IELTS 4-5 · Practice Test Reading', eyebrow=BOOK + ' · Practice test', h1='Reading',
-         cls='reading', glabel='Reading test · 40 questions · 60 minutes',
-         sub='Three passages, 40 questions. Spend about 20 minutes on each passage, then press <b>Finish and send my results</b> at the bottom of the page.'),
+         title='Complete IELTS 4-5 · Practice Test Reading', h1='Practice Test · Reading',
+         cls='reading', meta='40 questions · 60 minutes'),
     dict(file='progress-units-9-10.html', build=progress, key='ih.complete45.units910.progress.v1', testid='complete45-units910',
-         title='Complete IELTS 4-5 · Units 9-10 Progress Test', eyebrow=BOOK + ' · Units 9 and 10', h1='Progress Test · Units 9-10',
-         cls='progress', glabel='Progress test · 30 questions',
-         sub='Six exercises, 30 questions. Answer them all, then press <b>Finish and send my results</b> at the bottom of the page.'),
+         title='Complete IELTS 4-5 · Units 9-10 Progress Test', h1='Progress Test · Units 9-10',
+         cls='progress', meta='30 questions'),
 ]
 
 HERO_EXTRA = (
-    '<p class="who" id="who" hidden></p>\n'
     '<div class="result" id="result" hidden role="status">\n'
     '  <h2>You have finished the test</h2>\n'
     '  <p class="big" id="res-score"></p>\n'
@@ -588,9 +591,9 @@ for cfg in PAGES:
     secs = cfg['build']()
     btns = ''.join('<button type="button" class="tab" role="tab" data-sec="%s" aria-selected="false">%s</button>' % (sid, label)
                    for sid, label, _ in secs)
-    tabs = '<div class="tabgroup"><span class="glabel">%s</span>%s</div>' % (cfg['glabel'], btns)
+    tabs = '<div class="tabs%s" role="tablist" aria-label="Sections">%s</div>' % (' solo' if len(secs) == 1 else '', btns)
     page = TPL
-    for k, val in (('@@TITLE@@', cfg['title']), ('@@EYEBROW@@', cfg['eyebrow']), ('@@H1@@', cfg['h1']), ('@@SUB@@', cfg['sub']),
+    for k, val in (('@@TITLE@@', cfg['title']), ('@@H1@@', cfg['h1']), ('@@META@@', cfg['meta']),
                    ('@@BODY@@', cfg['cls']), ('@@MODE@@', 'test'), ('@@KEY@@', cfg['key']), ('@@TESTID@@', cfg['testid']),
                    ('@@HERO_EXTRA@@', HERO_EXTRA), ('@@AFTER@@', AFTER), ('@@TABS@@', tabs),
                    ('@@SECTIONS@@', '\n'.join(s for _, _, s in secs))):
@@ -618,16 +621,11 @@ landing = '''<!DOCTYPE html>
 <style>.pick{display:grid;gap:14px;margin:0 0 24px}.pick a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;text-decoration:none;color:var(--ink)}.pick a:hover{border-color:var(--brand)}.pick h2{color:var(--heading);font-size:1.25rem;margin:0 0 4px}.pick p{margin:0;color:var(--muted)}.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-bottom:8px;background:var(--brand-soft);color:var(--brand)}</style>
 </head>
 <body>
-<div class="topbar"><div class="wrap">
+<div class="topbar">
   <a class="topbar-link" href="https://ieltsharper.github.io/portal/" aria-label="Back to the portal" title="Back to the portal">&larr;</a>
-  <a class="brand" href="https://ieltsharper.github.io/portal/"><span class="brand-mark" aria-hidden="true">IH</span>IELTS Harper Portal</a>
-</div></div>
+  <h1>%s · Tests</h1>
+</div>
 <main class="wrap">
-  <div class="hero">
-    <p class="eyebrow">%s</p>
-    <h1>Tests</h1>
-    <p class="sub">Choose a test. You type your name first, and your result is sent to your teacher when you finish.</p>
-  </div>
   <div class="pick">
 %s  </div>
 </main>
